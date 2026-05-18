@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BIPSU – Group 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0f2561;
+      --blue: #1a3a8f;
+      --gold: #f5a800;
+      --white: #ffffff;
+      --light: #f0f4ff;
+      --muted: #8fa3cc;
+    }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,58,143,0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 90%, rgba(245,168,0,0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logos img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      opacity: 1;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .header-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .header-text p {
+      font-size: 15px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 3px;
+      color: var(--white);
+      margin-bottom: 44px;
+      line-height: 1;
+    }
+
+    /* ─── MEMBER GRID ─── */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .member-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 36px 20px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(245,168,0,0.3);
+    }
+
+    .member-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ── LARGER AVATAR ── */
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #2451b5);
+      border: 3px solid rgba(245,168,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--white);
+      letter-spacing: 1px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── LARGER NAME ── */
+    .member-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .visit-btn {
+      display: inline-block;
+      margin-top: auto;
+      padding: 11px 22px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .visit-btn:hover {
+      background: #ffc133;
+      transform: scale(1.04);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 1px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1000px) {
+      .members-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .members-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-title { font-size: 38px; }
+      .avatar { width: 90px; height: 90px; font-size: 30px; }
+      .member-name { font-size: 19px; }
+    }
+
+    .member-card { animation: fadeUp 0.5s ease both; }
+    .member-card:nth-child(1) { animation-delay: 0.05s; }
+    .member-card:nth-child(2) { animation-delay: 0.1s; }
+    .member-card:nth-child(3) { animation-delay: 0.15s; }
+    .member-card:nth-child(4) { animation-delay: 0.2s; }
+    .member-card:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="logos">
+        <img src="bipsu.png" alt="BIPSU" />
+        <img src="sted.png" alt="STED" />
+        <img src="splice.png" alt="SPLICE" />
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-text">
+        <h1>Biliran Province State University</h1>
+        <p>School of Teacher Education &nbsp;·&nbsp; BTLED &nbsp;·&nbsp; Section 2A</p>
+      </div>
+    </div>
+    <div class="badge">GROUP 2</div>
+  </header>
+
+  <!-- MEMBERS -->
+  <div class="section-label">Our Members</div>
+  <div class="section-title">Meet the Team</div>
+
+  <div class="members-grid">
+
+    <!-- Justine -->
+    <div class="member-card">
+      <div class="avatar">
+        <img src="justineuniform.png" alt="Justine" onerror="this.style.display='none'; this.parentNode.textContent='JA'"/>
+      </div>
+      <div class="member-name">Justine Dhiel<br>Aunzo</div>
+      <a href="Justine.html" class="visit-btn" target="_blank">JD Motoparts ↗</a>
+    </div>
+
+    <!-- Jhe Ann -->
+    <div class="member-card">
+      <div class="avatar">
+        <img src="Belia.png" alt="Jhe Ann" onerror="this.style.display='none'; this.parentNode.textContent='JB'"/>
+      </div>
+      <div class="member-name">Jhe Ann<br>Belia</div>
+      <a href="belia.html" class="visit-btn" target="_blank">Belias Cupcakes ↗</a>
+    </div>
+
+    <!-- Shinji -->
+    <div class="member-card">
+      <div class="avatar">
+        <img src="Shinji.png" alt="Shinji" onerror="this.style.display='none'; this.parentNode.textContent='SD'"/>
+      </div>
+      <div class="member-name">Shinji<br>Darunday</div>
+      <a href="shinji.html" class="visit-btn" target="_blank">Sokishi Café ↗</a>
+    </div>
+
+    <!-- Maddox -->
+    <div class="member-card">
+      <div class="avatar">
+        <img src="Maddox(0).png" alt="Maddox" onerror="this.style.display='none'; this.parentNode.textContent='MF'"/>
+      </div>
+      <div class="member-name">Maddox Van<br>Francisco</div>
+      <a href="MADDOX.html" class="visit-btn" target="_blank">Isla Rosa ↗</a>
+    </div>
+
+    <!-- Jayson -->
+    <div class="member-card">
+      <div class="avatar">
+        <img src="jaysonuniform.png" alt="Jayson" onerror="this.style.display='none'; this.parentNode.textContent='JU'"/>
+      </div>
+      <div class="member-name">Jayson<br>Umas-as</div>
+      <a href="Jayson.html" class="visit-btn" target="_blank">Life is a Bike ↗</a>
+    </div>
+
+  </div>
+
+  <footer>BIPSU &nbsp;·&nbsp; BTLED 2A &nbsp;·&nbsp; Group 2 &nbsp;·&nbsp; 2025</footer>
+
+</div>
+
+</body>
+</html>
