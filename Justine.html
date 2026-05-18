@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD Motorparts</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#111;overflow-x:hidden}
+
+/* NAV */
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid #e0e0e0;backdrop-filter:blur(8px)}
+nav{max-width:1100px;margin:auto;padding:10px 40px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{height:64px;width:auto}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#555;text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:#c0392b}
+.nav-cta{background:#c0392b;color:#fff !important;padding:9px 22px;border-radius:4px;transition:background .2s !important}
+.nav-cta:hover{background:#a93226 !important}
+
+/* HERO */
+#hero{min-height:100vh;background:#1a0a0a;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:84px}
+.hero-gear{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:600px;height:600px;opacity:0.04;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.hero-inner{max-width:1100px;margin:auto;padding:60px 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(192,57,43,0.4);color:#e74c3c;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;padding:7px 14px;border-radius:2px;margin-bottom:20px}
+.hero-tag i{font-size:10px}
+.hero-inner h1{font-size:3.6rem;font-weight:900;color:#fff;line-height:1.05;letter-spacing:-1px;text-transform:uppercase;margin-bottom:16px}
+.hero-inner h1 span{color:#e74c3c}
+.hero-info{display:flex;flex-direction:column;gap:6px;margin-bottom:30px}
+.hero-info-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.45);font-size:.82rem}
+.hero-info-item i{color:#e74c3c;width:14px;font-size:12px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-red{background:#c0392b;color:#fff;font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:14px 28px;border-radius:4px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-red:hover{background:#a93226}
+.btn-outline{border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:14px 28px;border-radius:4px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{background:rgba(255,255,255,0.07)}
+.hero-right{display:flex;flex-direction:column;gap:20px;align-items:center}
+.hero-logo-wrap{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:32px;display:flex;align-items:center;justify-content:center}
+.hero-logo-wrap img{width:280px;height:auto}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+.stat-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:16px;text-align:center}
+.stat-box .num{font-size:1.8rem;font-weight:900;color:#fff;line-height:1}
+.stat-box .lbl{font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:5px}
+
+/* STRIP */
+.strip{background:#c0392b;padding:13px 0;overflow:hidden}
+.strip-inner{display:flex;gap:50px;animation:marquee 16s linear infinite;white-space:nowrap}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip-item{font-size:.68rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:12px;font-weight:600}
+.strip-dot{width:4px;height:4px;background:rgba(255,255,255,0.5);border-radius:50%;flex-shrink:0}
+
+/* SECTIONS */
+section{padding:96px 40px}
+.section-inner{max-width:1100px;margin:auto}
+.section-label{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#c0392b;margin-bottom:10px;font-weight:700}
+.section-title{font-size:2.4rem;font-weight:900;color:#111;letter-spacing:-1px;text-transform:uppercase;margin-bottom:14px;line-height:1.1}
+.section-sub{color:#777;font-size:.92rem;line-height:1.8;max-width:520px;margin-bottom:52px}
+
+/* PRODUCTS */
+#products{background:#f6f6f6}
+.product-filter{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap}
+.filter-btn{background:#fff;border:1px solid #ddd;color:#555;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px 18px;border-radius:4px;cursor:pointer;transition:all .2s}
+.filter-btn.active,.filter-btn:hover{background:#111;color:#fff;border-color:#111}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;overflow:hidden;transition:all .3s}
+.product-card:hover{transform:translateY(-4px);border-color:#c0392b;box-shadow:0 12px 32px rgba(192,57,43,0.1)}
+.product-img{width:100%;height:180px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;position:relative}
+.product-img i{font-size:48px;color:#ccc;transition:all .3s}
+.product-card:hover .product-img i{color:#c0392b;transform:scale(1.1)}
+.product-badge{position:absolute;top:12px;left:12px;background:#111;color:#fff;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:2px}
+.product-badge.sale{background:#c0392b}
+.product-body{padding:18px}
+.product-cat{font-size:.63rem;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:5px}
+.product-name{font-size:.95rem;font-weight:700;color:#111;margin-bottom:6px}
+.product-desc{font-size:.8rem;color:#888;line-height:1.6;margin-bottom:14px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-size:.88rem;font-weight:700;color:#888}
+.inquire-btn{background:#111;color:#fff;border:none;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px 14px;border-radius:4px;cursor:pointer;transition:background .2s;text-decoration:none;display:inline-block}
+.inquire-btn:hover{background:#c0392b}
+
+/* SERVICES */
+#services{background:#fff}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.services-poster img{width:100%;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12)}
+.services-list{display:flex;flex-direction:column;gap:14px}
+.service-item{display:flex;align-items:flex-start;gap:16px;padding:18px;border:1px solid #ebebeb;border-radius:8px;transition:all .3s}
+.service-item:hover{border-color:#c0392b;transform:translateX(4px)}
+.service-icon{width:44px;height:44px;background:#1a0a0a;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.service-icon i{color:#e74c3c;font-size:16px}
+.service-item h3{font-size:.85rem;font-weight:700;color:#111;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.service-item p{font-size:.78rem;color:#888;line-height:1.6}
+
+/* VIDEO */
+#video{background:#1a0a0a;padding:96px 40px}
+.video-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.video-text .section-label{color:#e74c3c}
+.video-text .section-title{color:#fff}
+.video-text p{color:rgba(255,255,255,0.45);font-size:.92rem;line-height:1.8;margin-bottom:28px}
+.video-frame{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
+.video-frame iframe{width:100%;height:420px;display:block;border:none}
+
+/* WHY */
+#why{background:#f6f6f6}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{padding:28px 22px;border:1px solid #e8e8e8;border-radius:10px;background:#fff;transition:all .3s}
+.why-card:hover{border-color:#c0392b;transform:translateY(-3px)}
+.why-icon{width:46px;height:46px;background:#1a0a0a;border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.why-icon i{color:#e74c3c;font-size:17px}
+.why-card h3{font-size:.85rem;font-weight:800;color:#111;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.why-card p{font-size:.8rem;color:#888;line-height:1.7}
+
+/* CTA */
+.cta-banner{background:#c0392b;padding:72px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'JD';position:absolute;font-size:20vw;font-weight:900;color:rgba(0,0,0,0.08);top:50%;left:50%;transform:translate(-50%,-50%);letter-spacing:-10px;user-select:none}
+.cta-banner h2{font-size:2.6rem;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:-1px;margin-bottom:12px;position:relative}
+.cta-banner p{color:rgba(255,255,255,0.75);font-size:.92rem;margin-bottom:28px;position:relative}
+.cta-contacts{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;position:relative}
+.cta-contact-item{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.15);padding:14px 22px;border-radius:6px;color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;transition:background .2s}
+.cta-contact-item:hover{background:rgba(0,0,0,0.25)}
+.cta-contact-item i{font-size:15px}
+
+/* CREATOR */
+.creator-section{background:#fff;border-top:1px solid #f0f0f0;padding:64px 40px}
+.creator-inner{max-width:1100px;margin:auto}
+.creator-label{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#c0392b;margin-bottom:10px;font-weight:700}
+.creator-title{font-size:1.6rem;font-weight:900;color:#111;text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:32px}
+.creator-card{display:flex;align-items:center;gap:36px;background:#fafafa;border:1px solid #ebebeb;border-radius:16px;padding:32px 36px}
+.creator-avatar{width:100px;height:100px;border-radius:50%;border:3px solid #c0392b;object-fit:cover;flex-shrink:0}
+.creator-avatar-placeholder{width:100px;height:100px;border-radius:50%;border:3px solid #c0392b;background:#f0f0f0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.creator-avatar-placeholder i{font-size:38px;color:#ccc}
+.creator-info{flex:1}
+.creator-name{font-size:1.2rem;font-weight:800;color:#111;margin-bottom:4px}
+.creator-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.creator-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e0e0e0;border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:600;color:#555}
+.creator-badge i{color:#c0392b;font-size:11px}
+.creator-bio{font-size:.88rem;color:#777;line-height:1.8;max-width:560px}
+.creator-divider{width:40px;height:3px;background:#c0392b;border-radius:2px;margin:12px 0}
+@media(max-width:600px){
+  .creator-card{flex-direction:column;text-align:center;padding:24px 20px}
+  .creator-meta{justify-content:center}
+  .creator-divider{margin:12px auto}
+}
+
+/* FOOTER — fixed readable colors */
+footer{background:#0d0303;padding:48px 40px 24px}
+.footer-inner{max-width:1100px;margin:auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-logo img{height:72px;width:auto;margin-bottom:14px;display:block}
+.footer-brand p{color:#b0a0a0;font-size:.82rem;line-height:1.8;max-width:240px}
+.footer-col h4{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#c0392b;margin-bottom:14px;font-weight:700}
+.footer-col a,.footer-col p{display:block;color:#b0a0a0;text-decoration:none;font-size:.82rem;margin-bottom:8px;line-height:1.6;transition:color .2s}
+.footer-col a:hover{color:#e74c3c}
+.footer-bottom{border-top:1px solid #2a1010;padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:#b0a0a0;font-size:.78rem}
+.footer-socials{display:flex;gap:10px;align-items:center}
+.footer-socials a{width:34px;height:34px;border:1px solid #3a2020;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#b0a0a0;font-size:13px;text-decoration:none;transition:all .2s}
+.footer-socials a:hover{border-color:#c0392b;color:#e74c3c}
+
+/* RETURN TO HOME BUTTON */
+.btn-return-home{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:transparent;
+  border:1px solid #3a2020;
+  color:#b0a0a0;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:9px 18px;
+  border-radius:4px;
+  text-decoration:none;
+  transition:all .2s;
+}
+.btn-return-home:hover{
+  background:#c0392b;
+  border-color:#c0392b;
+  color:#fff;
+}
+.btn-return-home i{font-size:11px}
+
+@media(max-width:900px){
+  .hero-inner,.video-inner,.services-grid{grid-template-columns:1fr}
+  .hero-inner h1{font-size:2.6rem}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  nav{padding:10px 20px}
+  .nav-links{gap:14px}
+  section,#video{padding:70px 20px}
+  .products-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <img src="Aunzo-logo.png" alt="JD Motorparts" class="nav-logo">
+    <div class="nav-links">
+      <a href="#products">Parts</a>
+      <a href="#services">Services</a>
+      <a href="#video">Video</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <svg class="hero-gear" viewBox="0 0 100 100" fill="white"><path d="M50 30a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm0-8c-1.5 0-3 .8-3 2.5V28a22 22 0 0 0-6.2 2.6l-4-4c-1.1-1.1-3-1.1-4.1 0l-4.2 4.2c-1.1 1.1-1.1 3 0 4.1l4 4A22 22 0 0 0 30 45h-3.5c-1.7 0-2.5 1.5-2.5 3v6c0 1.5.8 3 2.5 3H30a22 22 0 0 0 2.6 6.2l-4 4c-1.1 1.1-1.1 3 0 4.1l4.2 4.2c1.1 1.1 3 1.1 4.1 0l4-4A22 22 0 0 0 47 74v3.5c0 1.7 1.5 2.5 3 2.5h6c1.5 0 3-.8 3-2.5V74a22 22 0 0 0 6.2-2.6l4 4c1.1 1.1 3 1.1 4.1 0l4.2-4.2c1.1-1.1 1.1-3 0-4.1l-4-4A22 22 0 0 0 70 57h3.5c1.7 0 2.5-1.5 2.5-3v-6c0-1.5-.8-3-2.5-3H70a22 22 0 0 0-2.6-6.2l4-4c1.1-1.1 1.1-3 0-4.1l-4.2-4.2c-1.1-1.1-3-1.1-4.1 0l-4 4A22 22 0 0 0 53 28v-3.5c0-1.7-1.5-2.5-3-2.5h-6z"/></svg>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><i class="fas fa-fire"></i> Trusted Motor Spare Parts</div>
+      <h1>Quality Parts,<br><span>Real Performance</span></h1>
+      <div class="hero-info">
+        <div class="hero-info-item"><i class="fas fa-map-marker-alt"></i> Poblacion, Calubian Leyte</div>
+        <div class="hero-info-item"><i class="fas fa-clock"></i> Open Daily | 8 AM – 5 PM</div>
+        <div class="hero-info-item"><i class="fas fa-phone"></i> 0938-9826-652</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#products" class="btn-red"><i class="fas fa-cog"></i> Browse Parts</a>
+        <a href="#contact" class="btn-outline"><i class="fas fa-phone"></i> Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-logo-wrap">
+        <img src="Aunzo-logo.png" alt="JD Motorparts Logo">
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="num">500+</div><div class="lbl">Parts</div></div>
+        <div class="stat-box"><div class="num">8+</div><div class="lbl">Years</div></div>
+        <div class="stat-box"><div class="num">10K+</div><div class="lbl">Customers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item"><span class="strip-dot"></span>Chain Sprocket</span>
+    <span class="strip-item"><span class="strip-dot"></span>Engine Oil</span>
+    <span class="strip-item"><span class="strip-dot"></span>LED Lights</span>
+    <span class="strip-item"><span class="strip-dot"></span>Muffler</span>
+    <span class="strip-item"><span class="strip-dot"></span>Oil &amp; Filter Change</span>
+    <span class="strip-item"><span class="strip-dot"></span>Brake &amp; Battery Check</span>
+    <span class="strip-item"><span class="strip-dot"></span>Engine Scan &amp; Tune-Up</span>
+    <span class="strip-item"><span class="strip-dot"></span>Tire Pressure &amp; Rotation</span>
+    <span class="strip-item"><span class="strip-dot"></span>Chain Sprocket</span>
+    <span class="strip-item"><span class="strip-dot"></span>Engine Oil</span>
+    <span class="strip-item"><span class="strip-dot"></span>LED Lights</span>
+    <span class="strip-item"><span class="strip-dot"></span>Muffler</span>
+    <span class="strip-item"><span class="strip-dot"></span>Oil &amp; Filter Change</span>
+    <span class="strip-item"><span class="strip-dot"></span>Brake &amp; Battery Check</span>
+    <span class="strip-item"><span class="strip-dot"></span>Engine Scan &amp; Tune-Up</span>
+    <span class="strip-item"><span class="strip-dot"></span>Tire Pressure &amp; Rotation</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-label">Our Catalog</div>
+    <h2 class="section-title">Motor Spare Parts</h2>
+    <p class="section-sub">Affordable and quality motor parts for all motorcycle makes and models. Visit us in Poblacion, Calubian Leyte.</p>
+    <div class="product-filter">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">All Parts</button>
+      <button class="filter-btn" onclick="filterProducts('drivetrain',this)">Drivetrain</button>
+      <button class="filter-btn" onclick="filterProducts('engine',this)">Engine</button>
+      <button class="filter-btn" onclick="filterProducts('lighting',this)">Lighting</button>
+      <button class="filter-btn" onclick="filterProducts('exhaust',this)">Exhaust</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <div class="product-card" data-cat="drivetrain">
+        <div class="product-img"><i class="fas fa-circle-notch"></i><span class="product-badge">In Stock</span></div>
+        <div class="product-body">
+          <div class="product-cat">Drivetrain</div>
+          <div class="product-name">Chain Sprocket Set</div>
+          <div class="product-desc">Heavy-duty chain and sprocket for smooth power transfer and longer lifespan.</div>
+          <div class="product-footer">
+            <div class="product-price">Ask for Price</div>
+            <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="inquire-btn">Inquire</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="engine">
+        <div class="product-img"><i class="fas fa-oil-can"></i><span class="product-badge">In Stock</span></div>
+        <div class="product-body">
+          <div class="product-cat">Engine</div>
+          <div class="product-name">Engine Oil</div>
+          <div class="product-desc">High-quality motor oil for optimal engine performance and protection.</div>
+          <div class="product-footer">
+            <div class="product-price">Ask for Price</div>
+            <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="inquire-btn">Inquire</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="lighting">
+        <div class="product-img"><i class="fas fa-lightbulb"></i><span class="product-badge sale">Popular</span></div>
+        <div class="product-body">
+          <div class="product-cat">Lighting</div>
+          <div class="product-name">LED Lights</div>
+          <div class="product-desc">Bright, energy-efficient LED lights to upgrade your motorcycle's visibility and style.</div>
+          <div class="product-footer">
+            <div class="product-price">Ask for Price</div>
+            <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="inquire-btn">Inquire</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="exhaust">
+        <div class="product-img"><i class="fas fa-wind"></i><span class="product-badge">In Stock</span></div>
+        <div class="product-body">
+          <div class="product-cat">Exhaust</div>
+          <div class="product-name">Muffler / Exhaust Pipe</div>
+          <div class="product-desc">Durable mufflers for better exhaust flow, reduced noise, and improved engine efficiency.</div>
+          <div class="product-footer">
+            <div class="product-price">Ask for Price</div>
+            <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="inquire-btn">Inquire</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="engine">
+        <div class="product-img"><i class="fas fa-bolt"></i></div>
+        <div class="product-body">
+          <div class="product-cat">Engine</div>
+          <div class="product-name">Spark Plug</div>
+          <div class="product-desc">OEM and performance spark plugs for reliable ignition and fuel efficiency.</div>
+          <div class="product-footer">
+            <div class="product-price">Ask for Price</div>
+            <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="inquire-btn">Inquire</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="drivetrain">
+        <div class="product-img"><i class="fas fa-compact-disc"></i><span class="product-badge sale">Popular</span></div>
+        <div class="product-body">
+          <div class="product-cat">Drivetrain</div>
+          <div class="product-name">Brake Pads &amp; Disc</div>
+          <div class="product-desc">High-friction brake pads and rotors for safe, confident stopping power.</div>
+          <div class="product-footer">
+            <div class="product-price">Ask for Price</div>
+            <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="inquire-btn">Inquire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-grid">
+      <div class="services-poster">
+        <img src="Aunzo-poster.jpeg" alt="JD Motorparts Services Poster">
+      </div>
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-sub" style="margin-bottom:24px">Bring your motorcycle in and let our experienced team take care of it.</p>
+        <div class="services-list">
+          <div class="service-item">
+            <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+            <div><h3>Oil &amp; Filter Change</h3><p>Full oil and filter replacement to keep your engine running clean and efficient.</p></div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon"><i class="fas fa-car-battery"></i></div>
+            <div><h3>Brake &amp; Battery Check</h3><p>Comprehensive inspection of braking system and battery health for your safety.</p></div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon"><i class="fas fa-circle-notch"></i></div>
+            <div><h3>Tire Pressure &amp; Rotation</h3><p>Proper tire inflation and rotation for better handling and extended tire life.</p></div>
+          </div>
+          <div class="service-item">
+            <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+            <div><h3>Engine Scan &amp; Tune-Up</h3><p>Full engine diagnostics and tune-up service to restore peak performance.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" style="background:#1a0a0a;padding:96px 40px">
+  <div class="video-inner">
+    <div class="video-text">
+      <div class="section-label" style="color:#e74c3c">Watch Us Work</div>
+      <h2 class="section-title" style="color:#fff">See JD Motorparts in Action</h2>
+      <p style="color:rgba(255,255,255,0.45);font-size:.92rem;line-height:1.8;margin-bottom:28px">Check out our latest video — quality parts, real service, real results from Calubian Leyte.</p>
+      <a href="https://youtube.com/shorts/RTciYc2xt_s" target="_blank" class="btn-red">
+        <i class="fab fa-youtube"></i> Watch on YouTube
+      </a>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/RTciYc2xt_s" height="420" allowfullscreen style="width:100%;border:none;display:block;border-radius:12px"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">Why Choose JD?</h2>
+    <p class="section-sub">We've been serving the Calubian community with honest service and quality parts since day one.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Genuine Parts</h3>
+        <p>Every part is sourced from trusted suppliers and verified for quality and compatibility.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tag"></i></div>
+        <h3>Affordable Prices</h3>
+        <p>Quality motor parts at prices that won't break the bank. Fair and transparent pricing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tools"></i></div>
+        <h3>Expert Service</h3>
+        <p>Our experienced mechanics know motorcycles inside and out — your bike is in good hands.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Easy to Find</h3>
+        <p>Located at Poblacion, Calubian Leyte. Open every day from 8 AM to 5 PM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<div class="cta-banner" id="contact">
+  <h2>Book a Service Today</h2>
+  <p>Message us on Facebook or call us directly. Open daily, 8 AM – 5 PM.</p>
+  <div class="cta-contacts">
+    <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank" class="cta-contact-item">
+      <i class="fab fa-facebook-f"></i> JDMotorParts
+    </a>
+    <a href="tel:09389826652" class="cta-contact-item">
+      <i class="fas fa-phone"></i> 0938-9826-652
+    </a>
+    <div class="cta-contact-item" style="cursor:default">
+      <i class="fas fa-map-marker-alt"></i> Poblacion, Calubian Leyte
+    </div>
+    <div class="cta-contact-item" style="cursor:default">
+      <i class="fas fa-clock"></i> 8 AM – 5 PM Daily
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT THE CREATOR -->
+<div class="creator-section">
+  <div class="creator-inner">
+    <div class="creator-label">School Project</div>
+    <div class="creator-title">About the Creator</div>
+    <div class="creator-card">
+      <img src="justineuniform.png" alt="Justine Dhiel G. Aunzo" class="creator-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="creator-avatar-placeholder" style="display:none"><i class="fas fa-user"></i></div>
+      <div class="creator-info">
+        <div class="creator-name">Justine Dhiel G. Aunzo</div>
+        <div class="creator-divider"></div>
+        <div class="creator-meta">
+          <span class="creator-badge"><i class="fas fa-graduation-cap"></i> BTLED 2A</span>
+          <span class="creator-badge"><i class="fas fa-university"></i> Biliran State University</span>
+          <span class="creator-badge"><i class="fas fa-birthday-cake"></i> 20 years old</span>
+        </div>
+        <p class="creator-bio">I'm Justine, 20 — focused on growth and becoming better everyday. Still learning, still building, still moving forward.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="Aunzo-logo.png" alt="JD Motorparts"></div>
+        <p>Affordable and quality motor parts. Visit us today in Poblacion, Calubian Leyte.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Parts</h4>
+        <a href="#products">Chain Sprocket</a>
+        <a href="#products">Engine Oil</a>
+        <a href="#products">LED Lights</a>
+        <a href="#products">Muffler</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Oil &amp; Filter Change</a>
+        <a href="#services">Brake &amp; Battery Check</a>
+        <a href="#services">Tire Rotation</a>
+        <a href="#services">Engine Tune-Up</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Poblacion, Calubian Leyte</p>
+        <p>Open Daily: 8 AM – 5 PM</p>
+        <a href="tel:09389826652">0938-9826-652</a>
+        <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank">JDMotorParts</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 JD Motorparts. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="index.html" class="btn-return-home">
+          <i class="fas fa-arrow-left"></i> Return to Home
+        </a>
+        <a href="https://facebook.com/share/1GztbAyeis/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://youtube.com/shorts/RTciYc2xt_s" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
